@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدخول والتسجيل | تعلّم+</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><style>
+.auth-box{max-width:480px;margin-inline:auto}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.choose button{padding:14px;border:2px solid var(--line);background:#fff;border-radius:10px;font:700 1.05rem Tajawal,sans-serif;cursor:pointer;color:var(--ink)}
+.choose button.on{border-color:var(--teal);background:#e3f6f3;color:var(--teal)}
+.panel{display:none}.panel.show{display:block}
+.card .body{padding:26px}
+.hint{text-align:center;color:var(--muted);padding:30px 0}
+.result{display:none;margin-top:18px;background:#e3f6f3;border:1px solid var(--teal);border-radius:10px;padding:16px}
+.result.show{display:block}.result li{margin-right:20px}
+</style></head><body>
+<header class="navbar"><div class="container">
+  <a href="index.html" class="logo">تعلّم<span>+</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" >الرئيسية</a></li>
+    <li><a href="courses.html" >الكورسات</a></li>
+    <li><a href="instructors.html" >المدربين</a></li>
+    <li><a href="faq.html" >الأسئلة والتواصل</a></li>
+    <li><a href="auth.html" class="active">دخول / تسجيل</a></li>
+  </ul></div></header>
+<div class="page-head"><div class="container"><h1>أهلاً بك</h1><p>سجل دخولك أو أنشئ حساب جديد</p></div></div>
+<section><div class="container auth-box">
+  <div class="choose">
+    <button type="button" id="b-login" onclick="pick('login')">تسجيل الدخول</button>
+    <button type="button" id="b-reg" onclick="pick('reg')">إنشاء حساب</button>
+  </div>
+  <p class="hint" id="hint">اختار من فوق: تسجيل دخول ولا إنشاء حساب جديد</p>
+
+  <div class="card panel" id="login"><div class="body"><h2 class="title">تسجيل الدخول</h2>
+    <form id="f-login">
+      <div><label for="le">البريد الإلكتروني</label><input type="email" id="le" required></div>
+      <div><label for="lp">كلمة المرور</label><input type="password" id="lp" required></div>
+      <label style="font-weight:400"><input type="checkbox" id="lr" style="width:auto"> تذكرني</label>
+      <button class="btn teal" type="submit">دخول</button>
+    </form></div></div>
+
+  <div class="card panel" id="reg"><div class="body"><h2 class="title">إنشاء حساب</h2>
+    <form id="f-reg">
+      <div><label for="rn">الاسم بالكامل</label><input type="text" id="rn" required></div>
+      <div><label for="re">البريد الإلكتروني</label><input type="email" id="re" required></div>
+      <div><label for="rp">كلمة المرور</label><input type="password" id="rp" minlength="8" required></div>
+      <div><label for="rl">المستوى</label><select id="rl"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></div>
+      <button class="btn" type="submit">إنشاء الحساب</button>
+    </form></div></div>
+
+  <div class="result" id="result"></div>
+</div></section>
+<script>
+function pick(type){
+  document.getElementById('hint').style.display='none';
+  document.getElementById('result').classList.remove('show');
+  ['login','reg'].forEach(function(id){
+    document.getElementById(id).classList.toggle('show', id===type);
+  });
+  document.getElementById('b-login').classList.toggle('on', type==='login');
+  document.getElementById('b-reg').classList.toggle('on', type==='reg');
+}
+function show(html){
+  var r=document.getElementById('result'); r.innerHTML=html; r.classList.add('show');
+}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('f-login').addEventListener('submit',function(e){
+  e.preventDefault();
+  show('<h3>تم تسجيل الدخول ✅</h3><ul><li>البريد: '+esc(le.value)+'</li><li>تذكرني: '+(lr.checked?'نعم':'لا')+'</li></ul>');
+});
+document.getElementById('f-reg').addEventListener('submit',function(e){
+  e.preventDefault();
+  show('<h3>تم إنشاء الحساب ✅</h3><ul><li>الاسم: '+esc(rn.value)+'</li><li>البريد: '+esc(re.value)+'</li><li>المستوى: '+esc(rl.value)+'</li></ul>');
+});
+</script>
+<footer><div class="container">© 2026 منصة تعلّم+ — جميع الحقوق محفوظة</div></footer></body></html>
